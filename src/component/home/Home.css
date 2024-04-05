@@ -43,12 +43,8 @@ body {
 @media only screen and (min-width: 992px) {
     .nav-mov {
         display: inline-block;
-        /* Show as inline block element */
         margin: 0 auto;
-        /* Center horizontally */
         margin-right: 40px;
-        /* Additional margin to the right */
-        /* Example style for large devices */
     }
 }
 
@@ -56,16 +52,10 @@ body {
 @media only screen and (min-width: 1200px) {
     .nav-mov {
         display: inline-block;
-        /* Show as inline block element */
         margin: 0 auto;
-        /* Center horizontally */
         margin-right: 50px;
-        /* Additional margin to the right */
-        /* Example style for extra large devices */
     }
 }
-
-
 
 .login-button {
     background-color: #47515c;
@@ -174,7 +164,7 @@ body {
     }
 }
 
-@media only screen and (min-width: 768px) {
+@media only screen and (min-width: 767px) {
     #formx {
         position: relative;
         left: 0;
@@ -186,7 +176,7 @@ body {
     .features {
 
 
-        margin-top: 30rem;
+        margin-top: 40rem;
 
     }
 }
@@ -202,10 +192,7 @@ body {
     }
 
     .features {
-
-        /* Center horizontally */
-        margin-top: 25rem;
-
+        margin-top: 27rem;
     }
 }
 
