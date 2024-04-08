@@ -1,6 +1,8 @@
 
 /*rent car section*/
+/*
 .default-car-rental {
+
     height: 700px;
     position: relative;
 }
@@ -45,4 +47,92 @@
     background-color: rgba(72, 92, 140, 0.7);
     left: 50%;
     bottom: -500px;
+}
+*/
+
+
+/*price default car rental section*/
+/*
+.default-car-rental {
+    height: 700px;
+    position: relative;
+}
+
+.default-car-rental img {
+    max-height: 380px;
+    width: auto;
+    position: absolute;
+    bottom: 30%;
+    
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.default-car-rental .container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -70%);
+    padding: 9%;
+    background-color: rgba(72, 92, 140, 0.7);
+    color: #fff;
+    text-align: center;
+}
+
+.default-car-rental h1 {
+    position: absolute;
+    left: 30%;
+    top: 2%;
+    color: #000;
+}
+
+.default-car-rental p {
+    font-size: 18px;
+    color: #000;
+    margin-bottom: 25rem;
+
+}
+
+.default-car-rental button {
+    background-color: rgba(72, 92, 140, 0.7);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    transform: translateX(-45%);
+    margin-bottom: 60vh;
+
+}
+*/
+.background-div{
+    background-color: rgba(72, 92, 140, 0.7);
+    height: 10rem;
+    width: 70%;
+    margin: 0 auto;
+    position: relative;
+    top: 200px;
+    z-index: -1;
+}
+.default-car-rental div h1{
+    text-align: center;
+}
+.central-img{
+    width: 60rem;
+    display: block; 
+    margin: 0 auto;
+    position: relative;
+    bottom: 5rem;
+}
+p{
+    width: 60%;
+    display: block; 
+    margin: 0 auto;
+   padding-bottom: 2rem;
+}
+.rent-car-btn{
+    display: block; 
+    margin: 0 auto;
+    margin-bottom: 2rem;
 }

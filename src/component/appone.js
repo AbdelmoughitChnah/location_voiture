@@ -1,6 +1,7 @@
 // Appone.js
 import React from 'react';
 import Header from './home/header';
+import Singlevoiture from './nosvoitures/singlevoiture/singlevoiture';
 // import Section from './home/section';
 // import Login from './Auth/login';
 // import Register from './Auth/register';
@@ -13,7 +14,10 @@ import Header from './home/header';
 const Appone = () => {
     return (
         <div>
-            <Header />
+            {
+                /*  <Singlevoiture/>*/ 
+            }
+           <Header />
             {/* <Routes>
                 <Route path='/' element={<Section />} />
                 <Route path='/Nosvoitures' element={<Nosvoitures />} />

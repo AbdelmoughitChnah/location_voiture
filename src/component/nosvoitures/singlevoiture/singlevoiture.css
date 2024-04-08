@@ -1,0 +1,23 @@
+.item-description {
+    display: flex;
+    justify-content: space-between;
+}
+
+.description-item {
+    align-items: center;
+}
+
+.cont1 {
+    align-items: center;
+    margin-left: 10rem;
+    margin-top: 2rem; /* Add a value for margin-top */
+}
+
+.cont2 {
+    margin-left: 15rem;
+}
+
+#cont {
+    display: flex;
+    justify-content: space-between;
+}

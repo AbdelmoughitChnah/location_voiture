@@ -1,10 +1,22 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Home.css";
 import { Cards } from "./Cards";
 import { Footer } from "./footer";
 import { Startcars } from "./Startcars";
+import { AgencyShow } from "./AgencyShow";
+import { toBeRequired } from "@testing-library/jest-dom/dist/matchers";
 
 const Section = () => {
+  let [choosenCar, setchoosenCar] = useState()
+  let [StartPlace, setStartPlace] = useState()
+  let [EndPlace, setEndPlace] = useState()
+  let [Startdate, setStartDate] = useState()
+  let [Enddate, setEndDate] = useState()
+  let [StartTime, setStartTime] = useState()
+  let [EndTime, setEndTime] = useState()
+  const firstinfocheck = () => {
+
+  }
   return (
     <div>
       <div className="jumbotron text-center ">
@@ -29,53 +41,60 @@ const Section = () => {
                 {/*<strong>Note:</strong> Tous les champs sont obligatoires!*/}
               </div>
               <div class="form-select-car">
-                <select name="car-select" id="car-select" class="form-select">
+                <select name="car-select" id="car-select" class="form-select" onChange={(e) => setchoosenCar(e.target.value)}>
                   <option value="">Choisissez votre voiture</option>
-                  <option value="48">CLIO 4</option>
-                  <option value="49">CLIO 5</option>
-                  <option value="57">T roc black pack</option>
-                  <option value="58">Touareg Volkswagen</option>
-                  <option value="59">Volkswagen Golf</option>
-                  <option value="60">Peugeot 301</option>
-                  <option value="61">Hyundai i20</option>
-                  <option value="62">Accent automatique</option>
-                  <option value="63">Peugeot 208</option>
-                  <option value="64">Dacia logan</option>
-                  <option value="65">Dacia logan automatique</option>
-                  <option value="66">Dacia Lodgy</option>
-                  <option value="67">Dacia duster automatique</option>
+                  <option value="CLIO 4">CLIO 4</option>
+                  <option value="CLIO 5">CLIO 5</option>
+                  <option value="T roc black pack">T roc black pack</option>
+                  <option value="Touareg Volkswagen">Touareg Volkswagen</option>
+                  <option value="Volkswagen Golf">Volkswagen Golf</option>
+                  <option value="Peugeot 301">Peugeot 301</option>
+                  <option value="Hyundai i20">Hyundai i20</option>
+                  <option value="Accent automatique">Accent automatique</option>
+                  <option value="Peugeot 208">Peugeot 208</option>
+                  <option value="Dacia logan">Dacia logan</option>
+                  <option value="Dacia logan automatique">Dacia logan automatique</option>
+                  <option value="Dacia Lodgy">Dacia Lodgy</option>
+                  <option value="Dacia duster automatique">Dacia duster automatique</option>
                 </select>
                 <div className="">
                   <input
                     class="form-control datepicker"
                     type="text"
                     placeholder="Place début"
-                  /></div>
+                    onChange={(e) => setStartPlace(e.target.value)}
+                  />
+
+                </div>
                 <input
                   class="form-control datepicker"
                   type="text"
                   placeholder="Place Fin"
+                  onChange={(e) => setEndPlace(e.target.value)}
                 />
                 <div className="fl" >
                   <div className="q">
-                    <label htmlFor="">Date Début</label>
+                    <label >Date Début</label>
                     <input
                       class="form-control datepicker"
                       placeholder="mm/jj/aaaa"
                       type="date"
+                      onChange={(e) => setStartDate(e.target.value)}
                     />
-                    <label htmlFor="">Date Fin</label>
+                    <label>Date Fin</label>
                     <input
                       class="form-control datepicker"
                       placeholder="mm/jj/aaaa"
                       type="date"
+                      onChange={(e) => setEndDate(e.target.value)}
                     />
                   </div>
                   <div className="q">
-                    <label htmlFor="">Date Début</label>
-                    <input class="form-control datepicker" type="time" placeholder="dds" />
-                    <label htmlFor="">Time Fin</label>
-                    <input class="form-control datepicker" type="time" placeholder="dds" />
+                    <label>Time Début</label>
+                    <input class="form-control datepicker" type="time" placeholder="dds" onChange={(e) => setStartTime(e.target.value)} />
+                    <label>Time Fin</label>
+                    <input class="form-control datepicker" type="time" placeholder="dds" onChange={(e) => setEndTime(e.target.value)} />
+
                   </div>
                 </div>
               </div>
@@ -86,6 +105,7 @@ const Section = () => {
                 name="submit"
                 value="Continuer la réservation"
                 id="checkoutModalLabel"
+                onClick={firstinfocheck()}
               />
             </form>
           </div>
@@ -159,8 +179,9 @@ const Section = () => {
           </div>
         </div>
       </section>
-      <Startcars/>
-    <Footer/>
+      <AgencyShow />
+      <Startcars />
+      <Footer />
     </div>
   );
 };

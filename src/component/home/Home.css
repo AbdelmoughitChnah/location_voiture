@@ -107,13 +107,6 @@ body {
     background-image: url('sven-d-a4S6KUuLeoM-unsplash.jpg');
 }
 
-/* content image */
-/* #content{
-    margin-top: 200px;
-    margin-right: 600px;
-
-} */
-
 .fl {
     display: flex;
 }
@@ -141,10 +134,7 @@ body {
     }
 
     .features {
-
-
         margin-top: 30rem;
-
     }
 }
 
@@ -174,10 +164,7 @@ body {
     }
 
     .features {
-
-
         margin-top: 40rem;
-
     }
 }
 
@@ -188,11 +175,11 @@ body {
         left: 0;
         width: 100vw;
         height: 100vh;
-        margin-top: 90rem;
+        margin-top: 120rem;
     }
 
     .features {
-        margin-top: 27rem;
+        margin-top: 30rem;
     }
 }
 
@@ -205,8 +192,8 @@ body {
         border-radius: 10px;
         position: relative;
         left: -20rem;
-        top: -40rem;
-        height: 50vh;
+        top: -50rem;
+        height: 45vh;
     }
 
     .features {
@@ -360,7 +347,9 @@ body {
 .rent-car {
     margin-top: 5rem;
 }
-
+.rent-car-para h1{
+    text-align: center;
+}
 .rent-car-para {
     display: flex;
     flex-direction: column;
@@ -368,6 +357,7 @@ body {
     align-items: center;
     position: absolute;
     background-color: white;
+    text-align: justify;
     width: 50%;
     max-width: 500px;
     height: 400px;
@@ -438,61 +428,6 @@ p {
     align-items: center;
     color: white;
     height: 22rem;
-}
-
-/*price default car rental section*/
-.default-car-rental {
-    height: 700px;
-    position: relative;
-}
-
-.default-car-rental img {
-    max-height: 380px;
-    width: auto;
-    position: absolute;
-    bottom: 30%;
-    /* Adjusted bottom position */
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.default-car-rental .container {
-    position: absolute;
-    top: 50%;
-    /* Adjusted top position */
-    left: 50%;
-    transform: translate(-50%, -70%);
-    padding: 9%;
-    background-color: rgba(72, 92, 140, 0.7);
-    color: #fff;
-    text-align: center;
-}
-
-.default-car-rental h1 {
-    position: absolute;
-    left: 30%;
-    top: 2%;
-    color: #000;
-}
-
-.default-car-rental p {
-    font-size: 18px;
-    color: #000;
-    margin-bottom: 25rem;
-
-}
-
-.default-car-rental button {
-    background-color: rgba(72, 92, 140, 0.7);
-    color: #fff;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    transform: translateX(-45%);
-    margin-bottom: 60vh;
-
 }
 
 /*media (respo)*/
@@ -607,7 +542,8 @@ p {
     }
 
     .rent-car-para {
-        width: 90%;
+    text-align: center;
+    font-size: 10px;
     }
 }
 

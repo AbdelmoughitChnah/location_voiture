@@ -66,7 +66,7 @@ const Header = () => {
                     </Link>
                   </li>
                   <li className="nav-item">
-                    <Link className="nav-link" to="/addvoiteur">
+                    <Link className="nav-link" to="/Aboutus">
                       About us
                     </Link>
                   </li>
