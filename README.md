@@ -82,3 +82,7 @@ npm run build
 ```
 
 Tests use in-memory SQLite and mocked frontend requests rather than the local customer database. Backend coverage includes permissions, ownership, pricing, overlapping and adjacent bookings, invalid dates/ages, booking transitions, image uploads, deletion rules, contact storage, password resets and token revocation. Frontend coverage includes failed/successful login, expired sessions, admin route protection and retrying failed contact submissions.
+
+## Vercel hosting
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the Git-connected Vercel projects, persistent database/photo storage, environment settings and email configuration.

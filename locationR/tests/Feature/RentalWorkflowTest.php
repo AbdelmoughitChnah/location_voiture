@@ -289,4 +289,34 @@ class RentalWorkflowTest extends TestCase
         $this->postJson('/api/admin/vehicles/'.$vehicle->id, array_merge($fields, ['quantity' => -1]))
             ->assertUnprocessable()->assertJsonValidationErrors('quantity');
     }
+
+    public function test_serverless_photos_persist_in_database_and_can_be_replaced_and_deleted()
+    {
+        config(['rental.photo_storage' => 'database']);
+        Sanctum::actingAs(User::factory()->create(['is_admin' => true]));
+        $vehicle = $this->vehicle();
+        $fields = $vehicle->only(['name', 'desc', 'seats', 'brand', 'gear', 'road', 'engine', 'price', 'status', 'quantity']);
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aRcQAAAAASUVORK5CYII=');
+        $fields['img'] = UploadedFile::fake()->createWithContent('car.png', $png);
+        $created = $this->postJson('/api/admin/vehicles', $fields)->assertCreated();
+        $id = $created->json('id');
+        $firstPath = $created->json('img');
+        $this->assertDatabaseHas('vehicle_images', ['path' => $firstPath]);
+        $this->get('/api/vehicles/'.$id.'/image')->assertOk()->assertHeader('Content-Type', 'image/png')->assertContent($png);
+        $fields['img'] = UploadedFile::fake()->createWithContent('replacement.png', $png);
+        $updated = $this->postJson('/api/admin/vehicles/'.$id, $fields)->assertOk();
+        $this->assertDatabaseMissing('vehicle_images', ['path' => $firstPath]);
+        $this->assertDatabaseHas('vehicle_images', ['path' => $updated->json('img')]);
+        $this->deleteJson('/api/admin/vehicles/'.$id)->assertNoContent();
+        $this->assertDatabaseCount('vehicle_images', 0);
+    }
+
+    public function test_serverless_cache_supports_shared_atomic_rate_limiting()
+    {
+        $cache = \Illuminate\Support\Facades\Cache::store('database');
+        $this->assertTrue($cache->add('shared-counter', 1, 60));
+        $this->assertFalse($cache->add('shared-counter', 1, 60));
+        $this->assertEquals(2, $cache->increment('shared-counter'));
+        $this->assertEquals(2, $cache->get('shared-counter'));
+    }
 }

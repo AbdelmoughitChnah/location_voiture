@@ -1,0 +1,15 @@
+.git
+.runtime
+**/.git
+**/.vercel
+**/.env
+**/.env.*
+**/local-admin.txt
+**/vendor
+**/node_modules
+**/storage
+**/database/*.sqlite*
+**/bootstrap/cache/*.php
+**/public/hot
+**/build
+**/*.log

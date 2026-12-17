@@ -15,7 +15,7 @@ class VehicleRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:255', 'desc' => 'required|string|max:255',
-            'img' => ($this->route('vehicle') ? 'nullable' : 'required').'|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'img' => ($this->route('vehicle') ? 'nullable' : 'required').'|image|mimes:jpg,jpeg,png,webp|max:4096',
             'seats' => 'required|integer|between:1,9', 'brand' => 'required|string|max:100',
             'gear' => 'required|in:manual,auto', 'road' => 'required|in:oui,non',
             'engine' => 'required|in:diesel,petrol,hybrid,electric',

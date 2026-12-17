@@ -14,6 +14,11 @@ class TrustProxies extends Middleware
      */
     protected $proxies;
 
+    protected function proxies()
+    {
+        return env('VERCEL') ? '*' : parent::proxies();
+    }
+
     /**
      * The headers that should be used to detect proxies.
      *

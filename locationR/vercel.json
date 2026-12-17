@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "framework": null,
+  "buildCommand": "",
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.6.2",
+      "excludeFiles": "{node_modules/**,tests/**,.git/**}"
+    }
+  },
+  "routes": [{ "src": "/(.*)", "dest": "/api/index.php" }],
+  "env": {
+    "APP_ENV": "production", "APP_DEBUG": "false", "LOG_CHANNEL": "stderr",
+    "CACHE_DRIVER": "database", "SESSION_DRIVER": "cookie", "SESSION_SECURE_COOKIE": "true",
+    "VEHICLE_PHOTO_STORAGE": "database", "DB_CONNECTION": "pgsql"
+  }
+}

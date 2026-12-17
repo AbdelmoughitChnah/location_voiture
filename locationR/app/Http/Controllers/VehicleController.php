@@ -5,10 +5,10 @@ namespace App\Http\Controllers;
 use App\Http\Requests\VehicleRequest;
 use App\Models\Voiteur;
 use App\Services\FleetAvailability;
+use App\Services\VehiclePhotoStore;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 class VehicleController extends Controller
@@ -62,19 +62,19 @@ class VehicleController extends Controller
 
     public function image(Voiteur $vehicle)
     {
-        $path = str_starts_with($vehicle->img, 'fleet/')
-            ? public_path($vehicle->img) : Storage::disk('public')->path($vehicle->img);
-        abort_unless(is_file($path), 404);
-
-        return response()->file($path, ['Cache-Control' => 'public, max-age=3600']);
+        return app(VehiclePhotoStore::class)->response($vehicle->img);
     }
 
     public function store(VehicleRequest $request)
     {
         $data = $request->safe()->except('img');
-        $data['img'] = $request->file('img')->store('vehicles', 'public');
+        $vehicle = DB::transaction(function () use ($data, $request) {
+            $data['img'] = app(VehiclePhotoStore::class)->store($request->file('img'));
 
-        return response()->json(Voiteur::create($data), 201);
+            return Voiteur::create($data);
+        }, 3);
+
+        return response()->json($vehicle, 201);
     }
 
     public function update(VehicleRequest $request, Voiteur $vehicle)
@@ -87,12 +87,12 @@ class VehicleController extends Controller
                 throw ValidationException::withMessages(['quantity' => 'Le nombre ne peut pas être inférieur aux locations simultanées déjà réservées.']);
             }
             if ($request->hasFile('img')) {
-                $data['img'] = $request->file('img')->store('vehicles', 'public');
+                $data['img'] = app(VehiclePhotoStore::class)->store($request->file('img'));
             }
             $locked->update($data);
         }, 3);
         if (isset($data['img']) && ! str_starts_with($oldImage, 'fleet/')) {
-            Storage::disk('public')->delete($oldImage);
+            app(VehiclePhotoStore::class)->delete($oldImage);
         }
 
         return $vehicle->fresh();
@@ -113,7 +113,7 @@ class VehicleController extends Controller
             return response()->json(['message' => 'Ce véhicule possède des réservations. Désactivez-le pour conserver leur historique.'], 409);
         }
         if (! str_starts_with($vehicle->img, 'fleet/')) {
-            Storage::disk('public')->delete($vehicle->img);
+            app(VehiclePhotoStore::class)->delete($vehicle->img);
         }
 
         return response()->noContent();
