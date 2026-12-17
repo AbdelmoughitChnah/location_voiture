@@ -3,31 +3,38 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    public function register(Request $request){
-        $user=new User;
-        $user->name=$request->input('name');
-        $user->email=$request->input('email');
-        $user->password=Hash::make($request->input('password'));
-        $user->save();
-        return $request->input();
-    }
-    public function login(Request $request){
-        $user = User::where('email', $request->email)->first();
-        if(!$user) {
-            return ["error" => "User not found"]; // Return an error message if user doesn't exist
-        }
+    public function register(Request $request)
+    {
+        $data = $request->validate([
+            'name' => 'required|string|max:255', 'email' => 'required|email|max:255|unique:users,email',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+        $user = User::create(['name' => $data['name'], 'email' => $data['email'], 'password' => Hash::make($data['password'])]);
+        $user->refresh();
 
-        if (!Hash::check($request->password, $user->password)) {
-            return ["error" => "Incorrect password"]; // Return an error message if password is incorrect
-        }
-
-        return $user;
+        return response()->json(['user' => $user, 'token' => $user->createToken('web')->plainTextToken], 201);
     }
 
+    public function login(Request $request)
+    {
+        $data = $request->validate(['email' => 'required|email', 'password' => 'required|string']);
+        $user = User::where('email', $data['email'])->first();
+        if (! $user || ! Hash::check($data['password'], $user->password)) {
+            return response()->json(['message' => 'Adresse e-mail ou mot de passe incorrect.'], 401);
+        }
+
+        return ['user' => $user, 'token' => $user->createToken('web')->plainTextToken];
+    }
+
+    public function logout(Request $request)
+    {
+        $request->user()->currentAccessToken()?->delete();
+
+        return response()->noContent();
+    }
 }

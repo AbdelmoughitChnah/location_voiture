@@ -4,7 +4,9 @@
 /public/storage
 /storage/*.key
 /vendor
+/database/*.sqlite
 .env
+local-admin.txt
 .env.backup
 .env.production
 .phpunit.result.cache

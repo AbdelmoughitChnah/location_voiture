@@ -32,13 +32,21 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
-    public $timestamps=false;
+
+    public $timestamps = false;
+
+    public function reservations()
+    {
+        return $this->hasMany(Reservation::class);
+    }
+
     /**
      * The attributes that should be cast.
      *
      * @var array<string, string>
      */
     protected $casts = [
+        'is_admin' => 'boolean',
         'email_verified_at' => 'datetime',
     ];
 }
