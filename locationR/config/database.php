@@ -76,8 +76,10 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => 'prefer',
-            // PgBouncer transaction pooling cannot use PDO's SQL DEALLOCATE.
-            'options' => [PDO::ATTR_EMULATE_PREPARES => true],
+            // Use one-shot bound queries without named statements or SQL DEALLOCATE.
+            'options' => defined('PDO::PGSQL_ATTR_DISABLE_PREPARES')
+                ? [PDO::ATTR_EMULATE_PREPARES => false, constant('PDO::PGSQL_ATTR_DISABLE_PREPARES') => true]
+                : [],
         ],
 
         'sqlsrv' => [
