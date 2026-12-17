@@ -3,6 +3,13 @@
 require __DIR__.'/../vendor/autoload.php';
 require __DIR__.'/../bootstrap/serverless.php';
 
+// Migrations require a direct session; application requests use the pooler.
+if ($direct = getenv('DATABASE_URL_UNPOOLED')) {
+    putenv('DATABASE_URL='.$direct);
+    $_ENV['DATABASE_URL'] = $direct;
+    $_SERVER['DATABASE_URL'] = $direct;
+}
+
 foreach (['APP_KEY', 'DATABASE_URL', 'FRONTEND_URL'] as $name) {
     if (! getenv($name)) {
         throw new RuntimeException('Missing deployment setting: '.$name);
