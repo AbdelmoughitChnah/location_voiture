@@ -1,5 +1,7 @@
 # Vercel deployment
 
+Live website: [location-voiture-lake.vercel.app](https://location-voiture-lake.vercel.app). Administration: [/admin](https://location-voiture-lake.vercel.app/admin). API: [location-voiture-api.vercel.app](https://location-voiture-api.vercel.app).
+
 This repository deploys as two Git-connected Vercel projects on the `master` branch:
 
 | Project | Root directory | Purpose |
@@ -27,9 +29,9 @@ Photos are limited to 4 MiB to stay below Vercel's function request/response pay
 
 Frontend production requires `BACKEND_URL`, the HTTPS origin of the API deployment.
 
-The API requires a separately generated `APP_KEY`, `APP_URL`, `FRONTEND_URL`, and the database settings above. The initial release also uses `DEPLOY_ADMIN_EMAIL` and `DEPLOY_ADMIN_PASSWORD` to create a new administrator only if that email is absent. Existing accounts/passwords are never overwritten by a build. Remove the initial administrator password variable after the first successful deployment.
+The API requires a separately generated `APP_KEY`, `APP_URL`, `FRONTEND_URL`, and the database settings above. The initial release also uses `DEPLOY_ADMIN_EMAIL` and `DEPLOY_ADMIN_PASSWORD` to create a new administrator only if that email is absent. Existing accounts/passwords are never overwritten by a build. The bootstrap password remains a private Vercel Secret and is not used to authenticate requests. It can be removed after setup in the Vercel dashboard; existing administrator credentials are stored as a password hash in Postgres.
 
-`composer run vercel` runs the idempotent migrations and catalog seeder as part of the PHP runtime build. It refuses to deploy using SQLite or without the required secrets. Do not point preview builds at the production database; provision separate database credentials before enabling preview API builds.
+`composer run vercel` uses the direct `DATABASE_URL_UNPOOLED` connection for migrations; runtime requests use the pooled connection with one-shot bound queries. It runs the idempotent migrations and catalog seeder as part of the PHP runtime build. It refuses to deploy using SQLite or without the required secrets. Do not point preview builds at the production database; provision separate database credentials before enabling preview API builds.
 
 ## Email
 
@@ -48,3 +50,7 @@ npm run build:vercel
 ```
 
 Vercel credentials, `.vercel` metadata, generated build output, database files and `.env` files are ignored. Deployment-specific administrator credentials generated on this machine are stored privately under `.runtime/production-admin.txt`.
+
+## Verified release
+
+The live deployment was checked for catalog/image delivery, search/detail routing, registration, administrator protection, booking creation, date-based stock decrease, administrator confirmation, cancellation restoring availability, contact message read state, database-backed photo upload/deletion, and token revocation. Temporary verification records were removed. Mobile pages were checked without horizontal overflow or JavaScript runtime errors.
